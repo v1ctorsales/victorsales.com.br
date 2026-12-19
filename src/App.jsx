@@ -31,7 +31,7 @@ import { FaUser, FaUserFriends } from "react-icons/fa";
    Typing title (cargo)
 ========================= */
 function TypingTitle({
-  texts = ["Software Engineer", "Machine Learning Engineer"],
+  texts = ["Software Engineer", "AI Engineer"],
   typingSpeed = 60,
   deletingSpeed = 40,
   pauseAfterType = 1200,
@@ -150,7 +150,7 @@ const I18N = {
       btn: "Download CV",
       blurb_1: "I build scalable backend systems and train LLMs efficiently.",
       blurb_2: "I integrate AI into modern software engineering workflows.",
-      typing: ["Software Engineer", "Machine Learning Engineer"],
+      typing: ["Software Engineer", "AI Engineer"],
     },
     about: {
       languages: [
@@ -177,11 +177,14 @@ const I18N = {
       "Java",
       "TypeScript",
       "Python",
-      "SQL",
       "Backend",
-      "Machine Learning",
-      "Data Science",
+      { label: "SQL", full: "Structured Query Language" },
+      "Databases",
+      { label: "GCP", full: "Google Cloud Platform" },
       "Artificial Intelligence",
+      { label: "LLMs", full: "Large Language Models" },
+      { label: "RAG", full: "Retrieval-Augmented Generation" },
+      { label: "GIS", full: "Geographic Information Systems" },
     ],
     projects: [
       {
@@ -230,6 +233,12 @@ const I18N = {
       },
     ],
     experience: [
+      {
+        title: "AI Engineer — Bescaled",
+        period: "📅 Jul 2026 – Present",
+        location: "🚩 Bescaled - Tampere, Finland",
+        desc: "Build web solutions with Java, Spring, TypeScript, React, and Python for a platform used by specialists to analyze EU defense data. Integrate LLMs and private models into the system.",
+      },
       {
         title: "Software Engineer — TAGNA Tecnologia",
         period: "📅 Apr 2024 – Aug 2025 · 1 year and 4 months",
@@ -315,7 +324,7 @@ const I18N = {
       btn: "Baixar Currículo",
       blurb_1: "Construo backends escaláveis e treino LLMs com eficiência.",
       blurb_2: "Integro IA a fluxos modernos de engenharia de software.",
-      typing: ["Engenheiro de Software", "Engenheiro de Machine Learning"],
+      typing: ["Engenheiro de Software", "Engenheiro de IA"],
     },
     about: {
       languages: [
@@ -342,11 +351,23 @@ const I18N = {
       "Java",
       "TypeScript",
       "Python",
-      "SQL",
       "Backend",
-      "Aprendizado de Máquina",
-      "Ciência de Dados",
-      "Inteligência Artificial",
+      { label: "SQL", full: "Structured Query Language" },
+      "Bancos de Dados",
+      { label: "GCP", full: "Google Cloud Platform" },
+      { label: "IA", full: "Inteligência Artificial" },
+      {
+        label: "LLMs",
+        full: "Large Language Models (Grandes Modelos de Linguagem)",
+      },
+      {
+        label: "RAG",
+        full: "Retrieval-Augmented Generation (Geração Aumentada por Recuperação)",
+      },
+      {
+        label: "GIS",
+        full: "Geographic Information Systems (Sistemas de Informação Geográfica)",
+      },
     ],
     projects: [
       {
@@ -397,6 +418,12 @@ const I18N = {
     ],
 
     experience: [
+      {
+        title: "Engenheiro de IA — Bescaled",
+        period: "📅 Jul 2026 – Atual",
+        location: "🚩 Bescaled - Tampere, Finlândia",
+        desc: "Desenvolvo soluções web com Java, Spring, TypeScript, React e Python para uma plataforma usada por especialistas na análise de dados de defesa da União Europeia. Integro LLMs e modelos privados ao sistema.",
+      },
       {
         title: "Engenheiro de Software — TAGNA Tecnologia",
         period: "📅 Abr 2024 – Ago 2025 · 1 ano e 4 meses",
@@ -665,7 +692,11 @@ function Hero({ lang = "en" }) {
 
                 <Button
                   as="a"
-                  href="/images/Victor Sales - (ENG).pdf"
+                  href={
+                    lang === "pt"
+                      ? "/images/Victor Sales - Curriculo PT-BR.pdf"
+                      : "/images/Victor Sales - Resume EN.pdf"
+                  }
                   download
                   bg="dracula.fg"
                   color="dracula.bg"
@@ -1042,11 +1073,59 @@ function Skills({ lang = "en" }) {
         <VStack spacing={8} align="start">
           <Heading color="dracula.fg">{t(lang, "sections.skills")}</Heading>
           <HStack wrap="wrap" gap={3}>
-            {I18N[lang].skills.map((label) => (
-              <Box key={label} {...chip}>
-                {label}
-              </Box>
-            ))}
+            {I18N[lang].skills.map((skill) => {
+              const label = typeof skill === "string" ? skill : skill.label;
+              const full = typeof skill === "string" ? null : skill.full;
+              return (
+                <Box
+                  key={label}
+                  {...chip}
+                  position="relative"
+                  cursor={full ? "help" : "default"}
+                  tabIndex={full ? 0 : undefined}
+                  aria-label={full ? `${label}: ${full}` : undefined}
+                  css={
+                    full
+                      ? {
+                          "&:hover > .skill-tip, &:focus-visible > .skill-tip":
+                            {
+                              opacity: 1,
+                              transform: "translate(-50%, 0)",
+                            },
+                        }
+                      : undefined
+                  }
+                >
+                  {label}
+                  {full && (
+                    <Box
+                      className="skill-tip"
+                      role="tooltip"
+                      position="absolute"
+                      bottom="calc(100% + 8px)"
+                      left="50%"
+                      transform="translate(-50%, 4px)"
+                      opacity={0}
+                      pointerEvents="none"
+                      transition="opacity 0.15s ease, transform 0.15s ease"
+                      bg="dracula.bg"
+                      color="dracula.fg"
+                      border="1px solid"
+                      borderColor="dracula.line"
+                      rounded="md"
+                      px={2.5}
+                      py={1}
+                      fontSize="sm"
+                      whiteSpace="nowrap"
+                      boxShadow="lg"
+                      zIndex={10}
+                    >
+                      {full}
+                    </Box>
+                  )}
+                </Box>
+              );
+            })}
           </HStack>
         </VStack>
       </Container>
@@ -1406,10 +1485,26 @@ function Contact({ lang = "en" }) {
 }
 
 /* =========================
+   Detecta idioma do browser (pt* -> "pt", resto -> "en")
+========================= */
+function detectBrowserLang() {
+  if (typeof navigator === "undefined") return "en";
+  const langs = navigator.languages?.length
+    ? navigator.languages
+    : [navigator.language || ""];
+  for (const l of langs) {
+    const code = l.toLowerCase();
+    if (code.startsWith("pt")) return "pt";
+    if (code.startsWith("en")) return "en";
+  }
+  return "en";
+}
+
+/* =========================
    App
 ========================= */
 export default function App() {
-  const [lang, setLang] = React.useState("en");
+  const [lang, setLang] = React.useState(detectBrowserLang);
 
   return (
     // container raiz
