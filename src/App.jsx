@@ -380,7 +380,7 @@ const I18N = {
       },
       {
         title: "3D GIS",
-        desc: "Aplicação GIS para visualização e análise de terreno 3D interativa, permitindo mapeamento de elevação em tempo real, análise de superfície e renderização de overlays geoespaciais para qualquer localização no planeta.",
+        desc: "Aplicação GIS para visualização e análise de terreno 3D interativa, permitindo mapeamento de elevação em tempo real, análise de superfície e renderização de overlays geoespaciais.",
         image: "/images/3dgis.jpg",
         github: "https://github.com/v1ctorsales/gis-3d-webapp",
         demo: "https://gis3d.vercel.app",
